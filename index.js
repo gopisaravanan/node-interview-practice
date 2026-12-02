@@ -28,6 +28,24 @@ app.get('/api/users', (req, res) => {
   });
 });
 
+app.post('/api/users', (req, res) => {
+  const { name, email } = req.body;
+  if (!name || !email) {
+    res.status(400).json({
+      message: 'name and email are required',
+    });
+  }
+  res.status(201).json({
+    message: ' message created',
+    date: [
+      {
+        name,
+        email,
+      },
+    ],
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`server listening ${PORT}`);
 });
